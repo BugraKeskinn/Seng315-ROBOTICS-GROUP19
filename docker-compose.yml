@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bb_db
+    environment:
+      POSTGRES_USER: bbuser
+      POSTGRES_PASSWORD: bbpass
+      POSTGRES_DB: blackboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - bb_pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  app:
+    build: .
+    container_name: bb_app
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://bbuser:bbpass@db:5432/blackboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+volumes:
+  bb_pgdata:

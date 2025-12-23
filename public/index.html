@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Blackboard Robotics Demo (Real-time)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Blackboard Architecture — Robotics Coordination</h1>
+    <p class="sub">
+      <b>Shared knowledge base</b> = PostgreSQL. Live monitoring via SSE + execution engine (robot movement).
+    </p>
+  </header>
+
+  <section class="controls">
+<span class="sep"></span>
+
+    <button id="execStartBtn">Start Execution</button>
+    <button id="execStopBtn">Stop</button>
+    <button id="execStepBtn">Step</button>
+    <label class="speed">Speed (ms)
+      <input id="speedMs" type="number" value="400" min="80" step="40" />
+    </label>
+
+    <span class="sep"></span>
+
+    <button id="resetBtn" class="danger">Reset System</button>
+    <span id="status" class="muted"></span>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Create Task</h2>
+      <label>Task name <input id="tName" value="Deliver Box A" /></label>
+      <div class="row2">
+        <label>Pickup X (0-23) <input id="pX" type="number" value="1"/></label>
+        <label>Pickup Y (0-23) <input id="pY" type="number" value="1"/></label>
+      </div>
+      <div class="row2">
+        <label>Dropoff X (0-23) <input id="dX" type="number" value="15"/></label>
+        <label>Dropoff Y (0-23) <input id="dY" type="number" value="10"/></label>
+      </div>
+      <button id="addTaskBtn">Add Task</button>
+      <div id="taskMsg" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Add Obstacle</h2>
+      <div class="row2">
+        <label>X (0-23) <input id="oX" type="number" value="7"/></label>
+        <label>Y (0-23) <input id="oY" type="number" value="2"/></label>
+      </div>
+      <button id="addObsBtn">Add Obstacle</button>
+      <div id="obsMsg" class="muted"></div>
+      <p class="muted">Obstacle = blocked grid cell (x,y).</p>
+    </section>
+
+    <section class="card">
+      <h2>Execution Status</h2>
+      <div id="execStatus" class="summary">Loading…</div>
+      <div class="muted" style="margin-top:10px;">
+        Tip: <b>Tick</b> creates paths, <b>Start Execution</b> moves robots along them.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <div id="summary" class="summary">Loading…</div>
+      <div class="muted" style="margin-top:10px;">Task markers (B/D) are always visible; moving robots update live.</div>
+    </section>
+
+    <section class="card span2">
+      <h2>24×24 Board (Live)</h2>
+      <div class="boardWrap">
+        <div id="board" class="board"></div>
+<div><span class="dot chosen"></span> Chosen robot</div>
+          <div><span class="dot obstacle"></span> Obstacle</div>
+          <div><span class="dot pickup"></span> Box (B)</div>
+          <div><span class="dot dropoff"></span> Dropoff (chosen task)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span2">
+      <h2>Tick Timeline</h2>
+      <div id="timeline" class="timeline">Loading…</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Proposals</h2>
+      <div class="tabs">
+        <button class="tabBtn active" data-tab="alloc">Allocations</button>
+        <button class="tabBtn" data-tab="paths">Paths</button>
+        <button class="tabBtn" data-tab="conflicts">Conflicts</button>
+      </div>
+      <div id="tab-alloc" class="tabPane"></div>
+      <div id="tab-paths" class="tabPane hidden"></div>
+      <div id="tab-conflicts" class="tabPane hidden"></div>
+    </section>
+
+    <section class="card span2">
+      <h2>Decision Explanation</h2>
+      <div id="decisionExplain" class="explain">Loading…</div>
+    </section>
+
+    <section class="card span2">
+      <h2>Live Event Log (SSE)</h2>
+      <div class="filters">
+        <label>Kind
+          <select id="kindFilter">
+            <option value="">All</option>
+            <option value="bb">bb</option>
+            <option value="ks">ks</option>
+            <option value="ctrl">ctrl</option>
+            <option value="info">info</option>
+          </select>
+        </label>
+        <label>Search
+          <input id="searchFilter" placeholder="type to search..." />
+        </label>
+</div>
+      <pre id="events">Connecting…</pre>
+    </section>
+
+    <section class="card span2">
+      <h2>Blackboard Snapshot (raw)</h2>
+      <pre id="state">Loading…</pre>
+    </section>
+  </main>
+
+  <footer class="muted">Full DB reset (volume wipe): <code>docker compose down -v</code></footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

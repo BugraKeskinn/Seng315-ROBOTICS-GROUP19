@@ -1,0 +1,15 @@
+{
+  "name": "blackboard-robotics-demo-docker",
+  "version": "1.3.8-ui3-inputfix-visual-legendless",
+  "private": true,
+  "description": "Blackboard Architecture demo with monitoring + real-time execution (SSE) + 24x24 board animation.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
